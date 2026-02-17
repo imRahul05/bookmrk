@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bookmrk
 
-## Getting Started
+A premium, private bookmark manager built for simplicity and aesthetics.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Authentication**: Secure Google OAuth login via Supabase.
+- **Dashboard**: Quick access to your 3 most recent bookmarks.
+- **Full Collection**: Dedicated "View All" page to manage your entire library.
+- **Instant Updates**: Optimistic UI for immediate feedback when adding or deleting bookmarks.
+- **Premium Design**: A sophisticated Gold & Ink theme with subtle animations and glassmorphism.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Database & Auth**: Supabase
+- **Styling**: Tailwind CSS
+- **Language**: TypeScript
+
+## Architecture
+
+```mermaid
+graph TD
+    User[User] -->|Interacts| UI["Next.js UI (App Router)"]
+    UI -->|Server Actions| Logic[Server Logic]
+    Logic -->|Queries| DB["Supabase PostgreSQL"]
+    UI -->|Auth SDK| Auth[Supabase Auth]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Screenshots
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Login
+![Login Screen](https://res.cloudinary.com/divkfbddw/image/upload/v1771322249/login_tzmvux.png)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Dashboard
+![Dashboard](https://res.cloudinary.com/divkfbddw/image/upload/v1771322249/dash_irtpna.png)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### All Bookmarks
+![All Bookmarks](https://res.cloudinary.com/divkfbddw/image/upload/v1771322249/all_bookmarks_hnm8za.png)
